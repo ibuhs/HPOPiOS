@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class HpopApp : public rex::app::TitleApp {
  public:
   HpopApp() : TitleApp("hpop", kPPCImageConfig) {
-    hpop::PreferSynchronousShaderCompilation();
+    // HPOP_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("HPOP_BACKGROUND_SHADERS");
+    hpop::ConfigureShaders(background ? *background == '1' : hpop::kBackgroundByDefault);
   }
 
  protected:

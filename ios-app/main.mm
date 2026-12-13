@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,7 @@ std::vector<std::string> g_shader_store_seeding;
 class HpopApp final : public rex::app::TitleApp {
  public:
   HpopApp() : TitleApp("hpop", kPPCImageConfig) {
-    hpop::PreferSynchronousShaderCompilation();
+    hpop::ConfigureShaders(background_shaders::Enabled(hpop::kBackgroundByDefault));
   }
 
  protected:
